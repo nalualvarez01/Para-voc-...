@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #ffe0f0, #ff99c8);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 2.8em;
+  color: #c9184a;
+  text-shadow: 2px 2px #fff;
+}
+
+#mensagem {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 30px;
+  border-radius: 20px;
+  font-size: 1.5em;
+  color: #6a1b4d;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.coracao {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background-color: #ff4d6d;
+  transform: rotate(-45deg);
+  animation: subir 6s linear infinite;
+}
+
+.coracao::before,
+.coracao::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background-color: #ff4d6d;
+  border-radius: 50%;
+}
+
+.coracao::before {
+  top: -12px;
+  left: 0;
+}
+
+.coracao::after {
+  left: 12px;
+  top: 0;
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(100vh) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+.estrela {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(to top, #fff, transparent);
+  animation: cair 4s ease-in-out infinite;
+}
+
+@keyframes cair {
+  0% {
+    top: -100px;
+    left: calc(100% * var(--x));
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100vh;
+    left: calc(100% * var(--x));
+    opacity: 0;
+  }
+}
